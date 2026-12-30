@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anshel Michael Dass | Cloud & Network Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['Fraunces', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#070913',
+                        auroraSurface: '#101528',
+                        auroraBorder: 'rgba(167, 139, 250, 0.22)',
+                        auroraCyan: '#38BDF8',
+                        auroraViolet: '#A78BFA',
+                        auroraGold: '#FBBF24',
+                        auroraMint: '#34D399',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #070913;
+            color: #EEF2FF;
+            overflow-x: hidden;
+        }
+
+        /* Editorial Blueprint Grid */
+        .blueprint-grid {
+            background-image:
+                linear-gradient(to right, rgba(167, 139, 250, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.07) 1px, transparent 1px);
+            background-size: 56px 56px;
+        }
+
+        /* Glassmorphic Aurora Card */
+        .aurora-card {
+            background: linear-gradient(155deg, rgba(19, 25, 48, 0.78) 0%, rgba(11, 15, 31, 0.72) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(167, 139, 250, 0.22);
+            box-shadow:
+                0 16px 36px -18px rgba(3, 6, 18, 0.85),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.35s ease;
+            transform-style: preserve-3d;
+        }
+        .aurora-card:hover {
+            border-color: rgba(56, 189, 248, 0.52);
+            transform: translateY(-5px) translateZ(14px) rotateX(1.2deg);
+            box-shadow:
+                0 26px 48px -18px rgba(139, 92, 246, 0.28),
+                0 0 0 1px rgba(56, 189, 248, 0.16);
+        }
+
+        /* Floating 3D Editorial Typography */
+        @keyframes auroraFloat3D {
+            0%, 100% {
+                transform: perspective(1050px) translate3d(0, 0px, 0px) rotateX(0deg) rotateY(-1deg);
+            }
+            50% {
+                transform: perspective(1050px) translate3d(0, -7px, 16px) rotateX(1.8deg) rotateY(1.2deg);
+            }
+        }
+        @keyframes auroraFloatSubtle {
+            0%, 100% {
+                transform: perspective(900px) translate3d(0, 0px, 0px);
+            }
+            50% {
+                transform: perspective(900px) translate3d(0, -3px, 8px);
+            }
+        }
+        .float-3d-hero {
+            animation: auroraFloat3D 6.8s ease-in-out infinite;
+            text-shadow:
+                0 1px 0 rgba(167, 139, 250, 0.35),
+                0 8px 24px rgba(56, 189, 248, 0.22),
+                0 18px 40px rgba(2, 4, 14, 0.8);
+            will-change: transform;
+        }
+        .float-3d-heading {
+            animation: auroraFloatSubtle 7.6s ease-in-out infinite;
+            text-shadow: 0 6px 20px rgba(15, 23, 42, 0.7);
+            will-change: transform;
+        }
+        .float-3d-kicker {
+            animation: auroraFloatSubtle 5.6s ease-in-out infinite;
+            animation-delay: -1.4s;
+        }
+
+        /* Blurred Aurora Cloud Atmosphere */
+        @keyframes auroraDrift {
+            0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(34px, -22px, 0) scale(1.08); }
+        }
+        .aurora-blob {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(76px);
+            opacity: 0.38;
+            animation: auroraDrift 19s ease-in-out infinite;
+            pointer-events: none;
+        }
+        .aurora-blob-violet {
+            width: 38rem;
+            height: 38rem;
+            top: -10rem;
+            left: -8rem;
+            background: radial-gradient(circle, rgba(167, 139, 250, 0.75) 0%, rgba(109, 40, 217, 0.22) 55%, transparent 78%);
+        }
+        .aurora-blob-cyan {
+            width: 34rem;
+            height: 34rem;
+            top: 20%;
+            right: -8rem;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.65) 0%, rgba(14, 165, 233, 0.16) 58%, transparent 78%);
+            animation-delay: -6.5s;
+        }
+        .aurora-blob-gold {
+            width: 30rem;
+            height: 30rem;
+            bottom: -10rem;
+            left: 24%;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.35) 0%, rgba(52, 211, 153, 0.16) 55%, transparent 78%);
+            animation-delay: -12s;
+        }
+
+        /* 3D Flying Networking Tokens */
+        #bg-3d-stage {
+            perspective: 1050px;
+            perspective-origin: 50% 45%;
+            transform-style: preserve-3d;
+        }
+        @keyframes flyToken3D {
+            0% {
+                transform: translate3d(var(--tx-start, -24px), var(--ty-start, 20px), -440px) rotateX(14deg) rotateY(-14deg) scale(0.7);
+                opacity: 0;
+            }
+            18% { opacity: var(--max-op, 0.22); }
+            82% { opacity: var(--max-op, 0.22); }
+            100% {
+                transform: translate3d(var(--tx-end, 34px), var(--ty-end, -24px), 270px) rotateX(-8deg) rotateY(12deg) scale(1.25);
+                opacity: 0;
+            }
+        }
+        .flying-token {
+            position: absolute;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            color: rgba(224, 231, 255, 0.78);
+            text-shadow: 0 0 20px rgba(167, 139, 250, 0.4);
+            white-space: nowrap;
+            user-select: none;
+            will-change: transform, opacity;
+            animation-name: flyToken3D;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+
+        #network-bg-canvas {
+            filter: blur(2.8px);
+            opacity: 0.62;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #070913; }
+        ::-webkit-scrollbar-thumb { background: #262E52; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #4C1D95; }
+
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 10pt;
+            }
+            .no-print, nav, footer, #toast, #arch-modal, #pdf-modal, #mailto-form-wrap, .filter-tabs, #ambient-bg-layer {
+                display: none !important;
+            }
+            .aurora-card {
+                background: #ffffff !important;
+                backdrop-filter: none !important;
+                border: 1px solid #cbd5e1 !important;
+                color: #0f172a !important;
+                box-shadow: none !important;
+                transform: none !important;
+                break-inside: avoid;
+            }
+            .float-3d-hero, .float-3d-heading, .float-3d-kicker {
+                animation: none !important;
+                text-shadow: none !important;
+                transform: none !important;
+            }
+            .text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-indigo-100 {
+                color: #1e293b !important;
+            }
+            .text-sky-400, .text-violet-300, .text-amber-300, .text-emerald-400 {
+                color: #4338ca !important;
+            }
+            .blueprint-grid { background-image: none !important; }
+            section {
+                padding-top: 1rem !important;
+                padding-bottom: 1rem !important;
+                border-color: #e2e8f0 !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-violet-500/30 selection:text-violet-100">
+
+    <!-- Fixed Ambient Blurry Cloud, Networking Mesh & 3D Flying Typography Layer -->
+    <div id="ambient-bg-layer" class="fixed inset-0 z-0 overflow-hidden pointer-events-none no-print" aria-hidden="true">
+        <div class="aurora-blob aurora-blob-violet"></div>
+        <div class="aurora-blob aurora-blob-cyan"></div>
+        <div class="aurora-blob aurora-blob-gold"></div>
+        <canvas id="network-bg-canvas" class="absolute inset-0 w-full h-full"></canvas>
+        <div id="bg-3d-stage" class="absolute inset-0 w-full h-full overflow-hidden"></div>
+    </div>
+
+    <!-- Top Status Bar -->
+    <div class="relative z-20 bg-[#05070F]/85 backdrop-blur-md border-b border-auroraBorder text-xs font-mono text-slate-400 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 truncate">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span class="text-slate-200 font-medium">aurora-studio</span>
+                <span class="hidden sm:inline text-slate-600">/</span>
+                <span class="hidden sm:inline text-violet-300">anshel-michael-dass.cv</span>
+            </div>
+            <div class="flex items-center gap-4 shrink-0">
+                <span class="hidden md:inline text-amber-300/90">AWS · Linux · CCNA</span>
+                <button onclick="openPdfModal()" class="text-sky-300 hover:text-white transition-colors">PDF Viewer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="sticky top-0 z-30 bg-[#070913]/80 backdrop-blur-xl border-b border-auroraBorder no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#overview" class="flex items-center gap-2.5">
+                <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-violet-500/30 to-sky-400/20 border border-violet-400/40 flex items-center justify-center font-mono text-xs font-semibold text-white">AM</span>
+                <span class="font-serif text-lg font-bold text-white tracking-tight">Anshel Dass</span>
+            </a>
+
+            <div class="hidden md:flex items-center gap-6 text-sm text-slate-300">
+                <a href="#overview" class="hover:text-sky-300 transition-colors">Overview</a>
+                <a href="#projects" class="hover:text-sky-300 transition-colors">Projects</a>
+                <a href="#skills" class="hover:text-sky-300 transition-colors">Capabilities</a>
+                <a href="#education" class="hover:text-sky-300 transition-colors">Credentials</a>
+                <a href="#contact" class="hover:text-sky-300 transition-colors">Contact</a>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-lg bg-gradient-to-r from-violet-500 to-sky-400 hover:opacity-95 text-slate-950 font-semibold text-xs sm:text-sm transition-opacity flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-arrow-down"></i>
+                    <span class="hidden sm:inline">Download / Print</span>
+                </button>
+                <button id="mobile-menu-btn" aria-label="Toggle navigation menu" class="md:hidden p-2 rounded-lg bg-auroraSurface border border-auroraBorder text-slate-200 hover:text-white">
+                    <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="hidden md:hidden border-t border-auroraBorder bg-[#090D1D]/95 backdrop-blur-xl px-4 py-3 space-y-1">
+            <a href="#overview" class="mobile-link block py-2 px-3 rounded-lg text-sm text-slate-200 hover:bg-white/5">Overview</a>
+            <a href="#projects" class="mobile-link block py-2 px-3 rounded-lg text-sm text-slate-200 hover:bg-white/5">Projects</a>
+            <a href="#skills" class="mobile-link block py-2 px-3 rounded-lg text-sm text-slate-200 hover:bg-white/5">Capabilities</a>
+            <a href="#education" class="mobile-link block py-2 px-3 rounded-lg text-sm text-slate-200 hover:bg-white/5">Credentials</a>
+            <a href="#contact" class="mobile-link block py-2 px-3 rounded-lg text-sm text-slate-200 hover:bg-white/5">Contact</a>
+        </div>
+    </nav>
+
+    <!-- 1. Hero / Summary Section -->
+    <section id="overview" class="relative z-10 py-16 sm:py-24 blueprint-grid border-b border-auroraBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-3">
+                        <p class="float-3d-kicker font-mono text-xs sm:text-sm text-amber-300 tracking-widest uppercase">
+                            Anshel Michael Dass · Faridabad, Haryana, India
+                        </p>
+                        <h1 class="float-3d-hero font-serif text-4xl sm:text-6xl font-bold text-white tracking-tight leading-[1.08]">
+                            Cloud, Routing &amp; Visual Craft
+                        </h1>
+                        <p class="float-3d-kicker text-base sm:text-lg text-violet-200/90 font-medium">
+                            BCA Graduate (2022 to 2025) · AWS, Linux, CCNA &amp; Editorial Media
+                        </p>
+                    </div>
+
+                    <p class="text-slate-200/90 text-base leading-relaxed max-w-2xl">
+                        Motivated BCA graduate combining a strong foundation in computer applications and Cloud Computing (AWS, Linux, CCNA) with a sharp eye for design through photo and video editing. Skilled in network configuration, Linux server operations, and cloud fundamentals, alongside creating polished visual content. Adept at tackling complex technical labs while maintaining high aesthetic standards and attention to detail.
+                    </p>
+
+                    <div class="flex flex-wrap gap-3 pt-1 no-print">
+                        <a href="#projects" class="px-5 py-2.5 rounded-lg bg-white text-slate-950 hover:bg-violet-100 font-semibold text-sm transition-colors">
+                            Explore Projects
+                        </a>
+                        <button onclick="openArchModal()" class="px-4 py-2.5 rounded-lg aurora-card text-sky-300 hover:text-white font-mono text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-terminal"></i> Inspect CLI Lab
+                        </button>
+                        <button onclick="openPdfModal()" class="px-4 py-2.5 rounded-lg aurora-card text-amber-300 hover:text-white font-mono text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-file-pdf"></i> Attach / View PDF
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5">
+                    <div class="aurora-card rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-auroraBorder pb-3">
+                            <span class="font-mono text-xs text-violet-300 uppercase tracking-wider">Contact Dossier</span>
+                            <span class="font-mono text-xs text-emerald-400">Open to Roles</span>
+                        </div>
+                        <dl class="space-y-3 text-sm">
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-slate-400 font-mono text-xs">EMAIL</dt>
+                                <dd class="truncate"><a href="mailto:ansheldass04@gmail.com" class="text-white hover:text-sky-300 font-medium">ansheldass04@gmail.com</a></dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-slate-400 font-mono text-xs">PHONE</dt>
+                                <dd><a href="tel:8800478170" class="text-white hover:text-sky-300 font-medium">8800478170</a></dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-slate-400 font-mono text-xs">LINKEDIN</dt>
+                                <dd class="truncate">
+                                    <a href="https://www.linkedin.com/in/anshel-dass-a88262454" target="_blank" rel="noopener noreferrer" class="text-sky-300 hover:underline font-mono text-xs">
+                                        linkedin.com/in/anshel-dass-a88262454
+                                    </a>
+                                </dd>
+                            </div>
+                            <div class="flex items-center justify-between gap-3">
+                                <dt class="text-slate-400 font-mono text-xs">DEGREE</dt>
+                                <dd class="text-slate-200">BCA · YMCA / Echelon</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. Projects Section -->
+    <section id="projects" class="relative z-10 py-16 sm:py-20 border-b border-auroraBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-9">
+                <div>
+                    <p class="font-mono text-xs text-sky-300 uppercase tracking-widest mb-1">01 // Projects</p>
+                    <h2 class="float-3d-heading font-serif text-3xl sm:text-4xl font-bold text-white">Engineering &amp; Development Projects</h2>
+                </div>
+                <span class="font-mono text-xs text-violet-300">2 Verified Builds</span>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Project 1 -->
+                <div class="aurora-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-violet-500/15 text-violet-200 border border-violet-400/30">Cisco CCNA Topology</span>
+                            <span class="font-mono text-xs text-emerald-400">Dual-Stack Lab</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3">Enterprise-Grade Hybrid Routing &amp; Multi-Protocol Network</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-200/90 leading-relaxed mb-5">
+                            <li>
+                                <strong class="text-white">Multi-Protocol Routing &amp; Redistribution:</strong> Configured RIPv2, OSPF (Area 0), and EIGRP (AS 10) domains, implementing route redistribution at borders (R2/R3) for end-to-end connectivity across disparate networks.
+                            </li>
+                            <li>
+                                <strong class="text-white">Inter-VLAN Routing &amp; Switching:</strong> Established VLAN segmentation (VLAN 10 and VLAN 20) with Router-on-a-Stick sub-interfaces (Gi0/1.10, Gi0/1.20) and configured EtherChannel (Po1/Trunk) and trunking between switches (SW1 and SW2) for high availability.
+                            </li>
+                            <li>
+                                <strong class="text-white">Network Security &amp; Dual-Stack Addressing:</strong> Deployed Standard and Extended ACLs to manage traffic, secured virtual terminal access with Telnet VTY, and applied dual-stack IPv4/IPv6 addressing (2001:DB8::/64 and 192.168.x.x).
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-auroraBorder flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">OSPF</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">EIGRP AS 10</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">RIPv2</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">Po1 Trunk</span>
+                            <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">IPv6</span>
+                        </div>
+                        <button onclick="openArchModal()" class="text-xs font-mono text-sky-300 hover:text-white flex items-center gap-1.5 no-print">
+                            <i class="fa-solid fa-terminal"></i> Inspect CLI
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="aurora-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="font-mono text-xs px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/30">Echelon Institute of Technology</span>
+                            <span class="font-mono text-xs text-slate-300">Full-Stack Web</span>
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-white mb-3">Ecommerce Website Online Product Sales Platform</h3>
+                        <ul class="space-y-2.5 text-sm text-slate-200/90 leading-relaxed mb-5">
+                            <li>
+                                <strong class="text-white">Full-Stack Development &amp; UX:</strong> Built a scalable, responsive, and accessible e-commerce platform using HTML5, CSS, JS/React, Node.js, and MongoDB with semantic HTML, ARIA accessibility, Google Analytics, CDNs, and image minification.
+                            </li>
+                            <li>
+                                <strong class="text-white">Marketing, Sales &amp; Strategy:</strong> Conducted market research for product categorization and storefront UX; presented strategic plans via Gamma covering ML-based personalization, mobile commerce, and data-backed performance tracking.
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="pt-4 border-t border-auroraBorder flex flex-wrap gap-1.5">
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">React</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">Node.js</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">MongoDB</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">CDNs</span>
+                        <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-white/5 text-slate-200">ARIA</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Skills, Tools & Achievements -->
+    <section id="skills" class="relative z-10 py-16 sm:py-20 border-b border-auroraBorder bg-[#090D1C]/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <p class="font-mono text-xs text-sky-300 uppercase tracking-widest mb-1">02 // Capabilities</p>
+                <h2 class="float-3d-heading font-serif text-3xl sm:text-4xl font-bold text-white">Skills, Tools &amp; Achievements</h2>
+            </div>
+
+            <div class="flex flex-wrap gap-2 mb-6 filter-tabs">
+                <button data-filter="all" class="skill-tab px-4 py-1.5 rounded-full text-xs font-mono font-semibold bg-white text-slate-950 transition-colors">All</button>
+                <button data-filter="skills" class="skill-tab px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-auroraSurface text-slate-200 border border-auroraBorder hover:border-sky-400 transition-colors">Skills &amp; Strengths</button>
+                <button data-filter="tools" class="skill-tab px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-auroraSurface text-slate-200 border border-auroraBorder hover:border-sky-400 transition-colors">Tools &amp; Platforms</button>
+                <button data-filter="achievements" class="skill-tab px-4 py-1.5 rounded-full text-xs font-mono font-medium bg-auroraSurface text-slate-200 border border-auroraBorder hover:border-sky-400 transition-colors">Achievements</button>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="skill-card aurora-card rounded-2xl p-5" data-category="skills">
+                    <h3 class="font-semibold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-layer-group text-violet-300 text-sm"></i> Skills &amp; Strengths
+                    </h3>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Networking</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Video Editing</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Photo Editing</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Communication</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Time Management</span>
+                        <span class="font-mono text-xs px-2.5 py-1 rounded-md bg-white/5 text-slate-100 border border-white/10">Self-Motivated</span>
+                    </div>
+                </div>
+
+                <div class="skill-card aurora-card rounded-2xl p-5" data-category="tools">
+                    <h3 class="font-semibold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-server text-sky-300 text-sm"></i> Tools &amp; Platforms
+                    </h3>
+                    <ul class="space-y-2 text-sm text-slate-200">
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> Cisco Packet Tracer</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-violet-400"></span> AWS</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-300"></span> DaVinci Resolve (Video Editing)</li>
+                        <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> InShot (Photo &amp; Video Editing)</li>
+                    </ul>
+                </div>
+
+                <div class="skill-card aurora-card rounded-2xl p-5" data-category="achievements">
+                    <h3 class="font-semibold text-white mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-award text-amber-300 text-sm"></i> Achievements
+                    </h3>
+                    <ul class="space-y-2.5 text-sm text-slate-200">
+                        <li class="flex items-start gap-2"><span class="font-mono text-emerald-400 text-xs mt-0.5">01</span> 1st Place in Powerlifting, Echelon Student Achievement Event (2024)</li>
+                        <li class="flex items-start gap-2"><span class="font-mono text-sky-300 text-xs mt-0.5">02</span> 2nd Place, Haryana State Powerlifting Championship (2023)</li>
+                        <li class="flex items-start gap-2"><span class="font-mono text-amber-300 text-xs mt-0.5">03</span> Certificate of Completion in Digital Marketing Training (2023)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Education & Certifications -->
+    <section id="education" class="relative z-10 py-16 sm:py-20 border-b border-auroraBorder">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <p class="font-mono text-xs text-sky-300 uppercase tracking-widest mb-1">03 // Credentials</p>
+                <h2 class="float-3d-heading font-serif text-3xl sm:text-4xl font-bold text-white">Education &amp; Certifications</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="font-mono text-xs text-violet-300 uppercase tracking-wider">Education</h3>
+                    <div class="aurora-card rounded-2xl p-5 space-y-4">
+                        <div class="border-b border-auroraBorder pb-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-semibold text-white">Bachelor of Computer Applications (BCA)</h4>
+                                <span class="font-mono text-xs text-sky-300">2022 to 2025</span>
+                            </div>
+                            <p class="text-sm text-slate-300 mt-0.5">Echelon Institute of Technology, Faridabad (YMCA)</p>
+                        </div>
+                        <div class="border-b border-auroraBorder pb-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-semibold text-white">Class XII (Higher Secondary, CBSE)</h4>
+                                <span class="font-mono text-xs text-slate-400">2022</span>
+                            </div>
+                            <p class="text-sm text-slate-300 mt-0.5">Modern School, Sector-17, Faridabad</p>
+                        </div>
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h4 class="font-semibold text-white">Class X (Secondary, CBSE)</h4>
+                                <span class="font-mono text-xs text-slate-400">2020</span>
+                            </div>
+                            <p class="text-sm text-slate-300 mt-0.5">Modern School, Sector-17, Faridabad</p>
+                        </div>
+                        <p class="text-xs text-slate-300/90 pt-3 border-t border-auroraBorder leading-relaxed">
+                            <strong class="text-white">Relevant Coursework:</strong> Communication Skills (client relations, negotiations, presentations), E-Commerce (digital storefronts, buyer behavior), Database Management Systems (CRM &amp; client data), Cyber Laws &amp; Security (online transaction compliance), Software Engineering, Software Testing, and Structured System Analysis &amp; Design.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-4">
+                    <h3 class="font-mono text-xs text-violet-300 uppercase tracking-wider">Certifications &amp; Courses</h3>
+                    <div class="space-y-4">
+                        <div class="aurora-card rounded-2xl p-5">
+                            <h4 class="font-semibold text-white mb-1">EY-Microsoft AI Skills Passport</h4>
+                            <p class="text-sm text-slate-300">EY &amp; Microsoft. Covered AI fundamentals alongside employability modules across technology, business, and sustainability.</p>
+                        </div>
+                        <div class="aurora-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-semibold text-white">LLM For Young Developers - Foundational Course</h4>
+                                <span class="font-mono text-xs text-sky-300">Dec 2026</span>
+                            </div>
+                            <p class="text-sm text-slate-300">NASSCOM FutureSkills Prime, AICTE, IndiaAI &amp; Meta. Foundational coursework on Large Language Models (LLMs) and AI development concepts.</p>
+                        </div>
+                        <div class="aurora-card rounded-2xl p-5">
+                            <div class="flex items-center justify-between gap-2 mb-1">
+                                <h4 class="font-semibold text-white">40-Hours Certification Course on Java Development</h4>
+                                <span class="font-mono text-xs text-slate-400">June 2024</span>
+                            </div>
+                            <p class="text-sm text-slate-300">CodeSquadz (AppSquadz Software Pvt. Ltd.). Covered core Java syntax, object-oriented programming (OOP), and problem-solving exercises.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Contact Section -->
+    <section id="contact" class="relative z-10 py-16 sm:py-20 bg-[#090D1C]/50">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-8">
+                <p class="font-mono text-xs text-sky-300 uppercase tracking-widest mb-1">04 // Connect</p>
+                <h2 class="float-3d-heading font-serif text-3xl sm:text-4xl font-bold text-white">Contact</h2>
+            </div>
+
+            <div class="grid md:grid-cols-12 gap-8">
+                <div class="md:col-span-5 space-y-3">
+                    <div class="aurora-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-mono text-[11px] text-slate-400 uppercase">Email</p>
+                            <a href="mailto:ansheldass04@gmail.com" class="text-sm font-medium text-white hover:text-sky-300 truncate block">ansheldass04@gmail.com</a>
+                        </div>
+                        <button onclick="copyText('ansheldass04@gmail.com')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-sky-400 hover:text-slate-950 text-xs font-mono text-sky-300 border border-white/10 transition-colors shrink-0 no-print">Copy</button>
+                    </div>
+
+                    <div class="aurora-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-mono text-[11px] text-slate-400 uppercase">Phone</p>
+                            <a href="tel:8800478170" class="text-sm font-medium text-white hover:text-sky-300 block">8800478170</a>
+                        </div>
+                        <button onclick="copyText('8800478170')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-sky-400 hover:text-slate-950 text-xs font-mono text-sky-300 border border-white/10 transition-colors shrink-0 no-print">Copy</button>
+                    </div>
+
+                    <div class="aurora-card rounded-2xl p-4 flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <p class="font-mono text-[11px] text-slate-400 uppercase">LinkedIn</p>
+                            <a href="https://www.linkedin.com/in/anshel-dass-a88262454" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-medium text-white hover:text-sky-300 truncate block">www.linkedin.com/in/anshel-dass-a88262454</a>
+                        </div>
+                        <a href="https://www.linkedin.com/in/anshel-dass-a88262454" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-slate-100 border border-white/10 transition-colors shrink-0 no-print">Open</a>
+                    </div>
+                </div>
+
+                <div class="md:col-span-7" id="mailto-form-wrap">
+                    <form id="mailto-form" class="aurora-card rounded-2xl p-6 space-y-4">
+                        <div class="flex items-center justify-between border-b border-auroraBorder pb-3">
+                            <h3 class="font-semibold text-white text-sm">Send an Email</h3>
+                            <span class="font-mono text-[11px] text-violet-300">mailto:ansheldass04@gmail.com</span>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sender-name" class="block font-mono text-xs text-slate-300 mb-1.5">Name</label>
+                                <input type="text" id="sender-name" required placeholder="Your name" class="w-full px-3.5 py-2 rounded-lg bg-[#070A16] border border-auroraBorder text-white text-sm focus:outline-none focus:border-sky-400">
+                            </div>
+                            <div>
+                                <label for="mail-subject" class="block font-mono text-xs text-slate-300 mb-1.5">Subject</label>
+                                <input type="text" id="mail-subject" required placeholder="Role or inquiry" class="w-full px-3.5 py-2 rounded-lg bg-[#070A16] border border-auroraBorder text-white text-sm focus:outline-none focus:border-sky-400">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="mail-message" class="block font-mono text-xs text-slate-300 mb-1.5">Message</label>
+                            <textarea id="mail-message" rows="3" required placeholder="Write your message..." class="w-full px-3.5 py-2 rounded-lg bg-[#070A16] border border-auroraBorder text-white text-sm focus:outline-none focus:border-sky-400 resize-none"></textarea>
+                        </div>
+                        <button type="submit" class="px-5 py-2.5 rounded-lg bg-gradient-to-r from-violet-500 to-sky-400 text-slate-950 font-semibold text-sm hover:opacity-95 transition-opacity flex items-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Compose Email
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="relative z-10 py-6 border-t border-auroraBorder bg-[#05070F]/90 backdrop-blur-md text-xs font-mono text-slate-400 no-print">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <p>&copy; 2026 Anshel Michael Dass</p>
+            <p>Faridabad, Haryana, India · Aurora Blueprint</p>
+        </div>
+    </footer>
+
+    <!-- Architecture CLI Modal -->
+    <div id="arch-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="aurora-card rounded-2xl max-w-2xl w-full p-6 relative">
+            <button onclick="closeArchModal()" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <p class="font-mono text-xs text-sky-300 uppercase">Topology Verification</p>
+            <h3 class="font-serif text-2xl font-bold text-white mt-1">Hybrid Routing &amp; Multi-Protocol Lab</h3>
+            <div class="mt-4 p-4 rounded-xl bg-[#05070F] border border-auroraBorder font-mono text-xs text-slate-200 space-y-1.5 overflow-x-auto">
+                <p><span class="text-emerald-400">R2#</span> show ip protocols <span class="text-slate-500">// RIPv2, OSPF Area 0, EIGRP AS 10 redistribution</span></p>
+                <p><span class="text-emerald-400">R1#</span> show ip interface brief <span class="text-slate-500">// Gi0/1.10 &amp; Gi0/1.20 Router-on-a-Stick</span></p>
+                <p><span class="text-emerald-400">SW1#</span> show etherchannel summary <span class="text-slate-500">// Po1 trunking to SW2</span></p>
+                <p><span class="text-emerald-400">R3#</span> show ipv6 route <span class="text-slate-500">// Dual-stack 2001:DB8::/64 verification</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PDF Resume Viewer / Attach PDF Modal -->
+    <div id="pdf-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="aurora-card rounded-2xl max-w-4xl w-full p-6 relative max-h-[92vh] flex flex-col">
+            <div class="flex items-center justify-between gap-4 pb-4 border-b border-auroraBorder">
+                <div>
+                    <p class="font-mono text-xs text-sky-300 uppercase">Document Manager</p>
+                    <h3 class="font-serif text-2xl font-bold text-white">PDF Resume Viewer &amp; Attachment</h3>
+                </div>
+                <button onclick="closePdfModal()" aria-label="Close PDF modal" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="py-4 flex flex-wrap items-center justify-between gap-3">
+                <label class="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/15 text-slate-100 border border-auroraBorder text-xs sm:text-sm font-medium cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-paperclip text-sky-300"></i>
+                    <span>Attach Local PDF (Anshel Michael Dass - Resume.pdf)</span>
+                    <input type="file" id="pdf-upload-input" accept="application/pdf" class="hidden">
+                </label>
+
+                <div class="flex items-center gap-2">
+                    <a id="pdf-download-link" href="#" download="Anshel Michael Dass - Resume.pdf" class="hidden px-3.5 py-2 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-400/30 text-xs font-mono">
+                        <i class="fa-solid fa-download mr-1"></i> Save Attached PDF
+                    </a>
+                    <button onclick="window.print()" class="px-4 py-2 rounded-lg bg-gradient-to-r from-violet-500 to-sky-400 text-slate-950 font-semibold text-xs sm:text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-print"></i> Print Formatted Resume PDF
+                    </button>
+                </div>
+            </div>
+
+            <div id="pdf-status" class="font-mono text-xs text-slate-400 mb-3">
+                No local PDF attached yet. Attach your PDF to preview it below, or use Print Formatted Resume PDF.
+            </div>
+
+            <div class="flex-1 min-h-[340px] rounded-xl bg-[#05070F] border border-auroraBorder overflow-hidden">
+                <iframe id="pdf-frame" class="w-full h-full min-h-[340px] hidden" title="Attached PDF Resume Preview"></iframe>
+                <div id="pdf-fallback" class="h-full min-h-[340px] p-6 flex flex-col items-center justify-center text-center text-slate-400 space-y-2">
+                    <i class="fa-solid fa-file-pdf text-3xl text-violet-300/60"></i>
+                    <p class="text-sm font-medium text-slate-200">PDF Preview Area</p>
+                    <p class="text-xs max-w-md">Select a PDF file above to view it in an embedded frame, or print the formatted resume directly.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[110] hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-emerald-400 text-slate-950 font-semibold text-xs font-mono shadow-lg">
+        <i class="fa-solid fa-check"></i>
+        <span id="toast-message">Copied</span>
+    </div>
+
+    <script>
+        // Safe mobile menu handling
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+
+        if (mobileMenuBtn && mobileMenu && menuIcon) {
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+                const open = !mobileMenu.classList.contains('hidden');
+                menuIcon.className = open ? 'fa-solid fa-xmark text-base' : 'fa-solid fa-bars text-base';
+            });
+
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIcon.className = 'fa-solid fa-bars text-base';
+                });
+            });
+        }
+
+        // Skills filter pills
+        const tabs = document.querySelectorAll('.skill-tab');
+        const skillCards = document.querySelectorAll('.skill-card');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const filter = tab.getAttribute('data-filter');
+                tabs.forEach(t => {
+                    t.classList.remove('bg-white', 'text-slate-950', 'font-semibold');
+                    t.classList.add('bg-auroraSurface', 'text-slate-200', 'border', 'border-auroraBorder', 'font-medium');
+                });
+                tab.classList.add('bg-white', 'text-slate-950', 'font-semibold');
+                tab.classList.remove('bg-auroraSurface', 'text-slate-200', 'border', 'border-auroraBorder', 'font-medium');
+
+                skillCards.forEach(card => {
+                    card.style.display = (filter === 'all' || card.getAttribute('data-category') === filter) ? 'block' : 'none';
+                });
+            });
+        });
+
+        // Modals
+        const archModal = document.getElementById('arch-modal');
+        const pdfModal = document.getElementById('pdf-modal');
+
+        function openArchModal() {
+            archModal.classList.remove('hidden');
+            archModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeArchModal() {
+            archModal.classList.add('hidden');
+            archModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+        function openPdfModal() {
+            pdfModal.classList.remove('hidden');
+            pdfModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+        function closePdfModal() {
+            pdfModal.classList.add('hidden');
+            pdfModal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        [archModal, pdfModal].forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeArchModal();
+                closePdfModal();
+            }
+        });
+
+        // Local PDF upload & preview
+        let currentPdfUrl = null;
+        const pdfInput = document.getElementById('pdf-upload-input');
+        const pdfFrame = document.getElementById('pdf-frame');
+        const pdfFallback = document.getElementById('pdf-fallback');
+        const pdfStatus = document.getElementById('pdf-status');
+        const pdfDownloadLink = document.getElementById('pdf-download-link');
+
+        pdfInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+
+            if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+                showToast('Please select a valid PDF file');
+                return;
+            }
+
+            try {
+                if (currentPdfUrl) URL.revokeObjectURL(currentPdfUrl);
+                currentPdfUrl = URL.createObjectURL(file);
+
+                pdfFrame.src = currentPdfUrl;
+                pdfFrame.classList.remove('hidden');
+                pdfFallback.classList.add('hidden');
+
+                pdfDownloadLink.href = currentPdfUrl;
+                pdfDownloadLink.download = file.name;
+                pdfDownloadLink.classList.remove('hidden');
+
+                pdfStatus.textContent = `Attached: ${file.name} (${(file.size / 1024).toFixed(1)} KB)`;
+                showToast('PDF attached for preview');
+            } catch (err) {
+                pdfStatus.textContent = 'Unable to preview PDF in this browser. Use Print Formatted Resume PDF.';
+            }
+        });
+
+        // Clipboard helper
+        function copyText(text) {
+            const el = document.createElement('input');
+            el.value = text;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            showToast('Copied: ' + text);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2400);
+        }
+
+        // Mailto composer
+        document.getElementById('mailto-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('sender-name').value.trim();
+            const subject = document.getElementById('mail-subject').value.trim();
+            const message = document.getElementById('mail-message').value.trim();
+            const body = `Hi Anshel,\n\n${message}\n\nBest regards,\n${name}`;
+            window.location.href = `mailto:ansheldass04@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        });
+
+        // 3D Flying Cloud & Networking Tokens
+        (function initFlyingTokens() {
+            const stage = document.getElementById('bg-3d-stage');
+            if (!stage) return;
+
+            const tokens = [
+                'AWS', 'CCNA', 'OSPF', 'EIGRP', 'RIPv2', 'VLAN',
+                'LINUX', 'IPv4', 'IPv6', 'ACL', 'ETHERCHANNEL',
+                'SUBNET', 'ROUTING', 'CLOUD', 'TCP/IP'
+            ];
+
+            tokens.forEach((token, i) => {
+                const span = document.createElement('span');
+                span.className = 'flying-token';
+                span.textContent = token;
+
+                const top = 7 + ((i * 17) % 84);
+                const left = 5 + ((i * 23) % 83);
+                const size = 14 + (i % 4) * 5;
+                const duration = 14 + (i % 5) * 3.4;
+                const delay = -1 * (i * 1.65);
+                const maxOp = (0.14 + (i % 3) * 0.05).toFixed(2);
+                const txStart = (i % 2 === 0 ? -38 : 38) + 'px';
+                const txEnd = (i % 2 === 0 ? 50 : -50) + 'px';
+                const tyStart = (i % 3 === 0 ? 28 : -22) + 'px';
+                const tyEnd = (i % 3 === 0 ? -32 : 24) + 'px';
+
+                span.style.top = `${top}%`;
+                span.style.left = `${left}%`;
+                span.style.fontSize = `${size}px`;
+                span.style.animationDuration = `${duration}s`;
+                span.style.animationDelay = `${delay}s`;
+                span.style.setProperty('--max-op', maxOp);
+                span.style.setProperty('--tx-start', txStart);
+                span.style.setProperty('--tx-end', txEnd);
+                span.style.setProperty('--ty-start', tyStart);
+                span.style.setProperty('--ty-end', tyEnd);
+
+                stage.appendChild(span);
+            });
+        })();
+
+        // Blurred Aurora Network Mesh Canvas
+        (function initNetworkCanvas() {
+            const canvas = document.getElementById('network-bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let width = 0, height = 0, nodes = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                const count = Math.min(34, Math.max(16, Math.floor((width * height) / 46000)));
+                nodes = Array.from({ length: count }, (_, idx) => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    vx: (Math.random() - 0.5) * 0.34,
+                    vy: (Math.random() - 0.5) * 0.34,
+                    r: 3 + Math.random() * 4,
+                    isCloud: idx % 7 === 0,
+                    color: idx % 3 === 0 ? 'rgba(167, 139, 250, 0.78)' : (idx % 3 === 1 ? 'rgba(56, 189, 248, 0.72)' : 'rgba(251, 191, 36, 0.58)')
+                }));
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, width, height);
+
+                ctx.lineWidth = 1.25;
+                ctx.setLineDash([5, 7]);
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const dist = Math.hypot(dx, dy);
+                        if (dist < 195) {
+                            const alpha = (1 - dist / 195) * 0.36;
+                            ctx.strokeStyle = `rgba(196, 181, 253, ${alpha.toFixed(3)})`;
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.stroke();
+                        }
+                    }
+                }
+                ctx.setLineDash([]);
+
+                for (const n of nodes) {
+                    n.x += n.vx;
+                    n.y += n.vy;
+                    if (n.x < -24) n.x = width + 24;
+                    if (n.x > width + 24) n.x = -24;
+                    if (n.y < -24) n.y = height + 24;
+                    if (n.y > height + 24) n.y = -24;
+
+                    if (n.isCloud) {
+                        ctx.fillStyle = 'rgba(196, 181, 253, 0.24)';
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, 17, 0, Math.PI * 2);
+                        ctx.arc(n.x + 15, n.y - 6, 14, 0, Math.PI * 2);
+                        ctx.arc(n.x + 30, n.y, 13, 0, Math.PI * 2);
+                        ctx.fill();
+                    } else {
+                        ctx.fillStyle = n.color;
+                        ctx.beginPath();
+                        ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+
+                requestAnimationFrame(draw);
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+            draw();
+        })();
+    </script>
+</body>
+</html>
